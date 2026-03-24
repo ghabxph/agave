@@ -42,6 +42,8 @@ pub struct TransactionSimulationDetails {
     pub loaded_accounts_data_size: u32,
     pub return_data: Option<TransactionReturnData>,
     pub inner_instructions: Option<Vec<InnerInstructions>>,
+    /// Post-simulation account states (accounts modified by the transaction)
+    pub post_simulation_accounts: Vec<(Pubkey, Account)>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]

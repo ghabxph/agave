@@ -192,7 +192,7 @@ fn simulate_transaction(
     let TransactionSimulationResult {
         result,
         logs,
-        post_simulation_accounts: _,
+        post_simulation_accounts,
         units_consumed,
         loaded_accounts_data_size,
         return_data,
@@ -210,6 +210,10 @@ fn simulate_transaction(
         loaded_accounts_data_size,
         return_data,
         inner_instructions,
+        post_simulation_accounts: post_simulation_accounts
+            .into_iter()
+            .map(|(pubkey, account)| (pubkey, Account::from(account)))
+            .collect(),
     };
     BanksTransactionResultWithSimulation {
         result: Some(result),
